@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pinky Girl Portfolio Advanced</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+
+    <style>
+        /* GLOBAL */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(to bottom right, #ffd6e8, #ffe6f2);
+            font-family: "Poppins", sans-serif;
+            color: #4a4a4a;
+            overflow-x: hidden;
+            transition: .4s;
+        }
+
+        /* LOADING SCREEN */
+        #loading {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        #loading .loader {
+            border: 6px solid #ffbad8;
+            border-top: 6px solid hotpink;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* NAVBAR */
+        nav {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            background: rgba(255, 170, 200, 0.8);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 15px;
+            z-index: 1000;
+            box-shadow: 0px 4px 20px rgba(255, 130, 170, 0.3);
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffebf5;
+            text-shadow: 0 0 10px white;
+        }
+
+        /* HEADER */
+        header {
+            text-align: center;
+            padding: 110px 20px 60px;
+        }
+
+        .title {
+            font-family: 'Pacifico', cursive;
+            font-size: 50px;
+            color: #ff6ea9;
+            animation: fadeIn 1.3s ease-in-out;
+        }
+
+        .typing {
+            margin-top: 10px;
+            font-size: 18px;
+            height: 25px;
+            color: #ff4f9f;
+            font-weight: 600;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 3px solid hotpink;
+            width: 0;
+            animation: typing 4s steps(40) infinite alternate;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 260px; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* SECTION */
+        section {
+            width: 85%;
+            margin: 50px auto;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: 0.8s;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h2 {
+            text-align: center;
+            color: #ff4697;
+            margin-bottom: 25px;
+            font-size: 30px;
+        }
+
+        .profile-img {
+            display: block;
+            margin: 0 auto;
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid pink;
+            box-shadow: 0 4px 20px rgba(255, 80, 140, 0.3);
+            animation: rotatePhoto 10s linear infinite;
+        }
+
+        @keyframes rotatePhoto {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* CARD */
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 20px;
+            border: 2px solid #ffc7e4;
+            box-shadow: 0 4px 20px rgba(255, 120, 160, 0.2);
+            margin-bottom: 18px;
+            transition: .4s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 6px 25px rgba(255, 95, 150, 0.3);
+        }
+
+        /* CONTACT */
+        .contact-box {
+            text-align: center;
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            border: 2px solid #ffcae7;
+            box-shadow: 0 4px 20px rgba(255, 100, 150, 0.3);
+        }
+
+        /* GLOW BUTTON */
+        .glow-btn {
+            display: block;
+            margin: 20px auto;
+            background: hotpink;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 0 12px hotpink;
+            transition: 0.3s;
+        }
+
+        .glow-btn:hover {
+            box-shadow: 0 0 20px deeppink;
+            transform: scale(1.06);
+        }
+
+        /* FLOATING BUTTON */
+        #up {
+            position: fixed;
+            bottom: 25px;
+            right: 20px;
+            background: hotpink;
+            padding: 12px 17px;
+            border-radius: 50%;
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+            box-shadow: 0 0 14px hotpink;
+            display: none;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: hotpink;
+            margin-top: 50px;
+            color: white;
+            border-top-left-radius: 30px;
+            border-top-right-radius: 30px;
+        }
+
+        /* DARKMODE PINK */
+        .dark {
+            background: #2a0f19;
+            color: white;
+        }
+
+        .dark nav {
+            background: rgba(150, 30, 80, 0.8);
+        }
+
+        .dark footer {
+            background: #80234f;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- LOADING -->
+    <div id="loading">
+        <div class="loader"></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav>
+        <a href="#profile">Profile</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <a href="#" id="toggleDark">🌙</a>
+    </nav>
+
+    <!-- HEADER -->
+    <header>
+        <h1 class="title">Pinky Girl Portfolio</h1>
+        <div class="typing">Soft • Aesthetic • Coding Cute 💗</div>
+    </header>
+
+    <!-- PROFILE -->
+    <section id="profile">
+        <h2>🌸 My Profile</h2>
+        <img src="foto.jpg" class="profile-img">
+        <p style="text-align:center;">
+            Hai! Aku <b>[Nama Kamu]</b> 💖 pecinta aesthetic pink dan suka bikin website cantik & girly.
+        </p>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <h2>💗 About Me</h2>
+        <div class="card">
+            Aku suka desain, coding, aesthetic vibes, dan hal-hal yang cute!  
+            Dunia teknologi menurutku indah karena bisa digabung dengan kreativitas.
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+        <h2>🎀 My Skills</h2>
+        <div class="card">✨ HTML – struktur website</div>
+        <div class="card">✨ CSS – aesthetic & pink styling</div>
+        <div class="card">✨ JavaScript – animasi cute</div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+        <h2>🧁 My Projects</h2>
+        <div class="card">💗 Portfolio Aesthetic Pinky Girl</div>
+        <div class="card">💗 To-Do List Soft Pink</div>
+        <div class="card">💗 Cute UI Calculator</div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <h2>📩 Contact Me</h2>
+        <div class="contact-box">
+            Email: <b>emailkamu@example.com</b><br>
+            Instagram: <b>@username</b><br>
+            TikTok: <b>@tiktokmu</b>
+        </div>
+        <button class="glow-btn">Message Me 💌</button>
+    </section>
+
+    <footer>
+        © 2025 Pinky Girl Portfolio — Stay Sparkly & Cute 💕
+    </footer>
+
+    <div id="up">↑</div>
+
+    <script>
+        // LOADING
+        window.onload = () => {
+            setTimeout(() => {
+                document.getElementById("loading").style.display = "none";
+            }, 1200);
+        };
+
+        // SCROLL FADE-IN
+        const sections = document.querySelectorAll("section");
+        window.addEventListener("scroll", () => {
+            sections.forEach(sec => {
+                let pos = sec.getBoundingClientRect().top;
+                if (pos < window.innerHeight - 100) sec.classList.add("visible");
+            });
+        });
+
+        // FLOATING BUTTON
+        const upBtn = document.getElementById("up");
+        window.addEventListener("scroll", () => {
+            upBtn.style.display = window.scrollY > 300 ? "block" : "none";
+        });
+        upBtn.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+        // DARKMODE
+        const toggleDark = document.getElementById("toggleDark");
+        toggleDark.onclick = () => {
+            document.body.classList.toggle("dark");
+        };
+    </script>
+
+</body>
+</html>
